@@ -18,7 +18,7 @@
         />
         <div class="logo__title"><span>Simplified</span> Flix</div>
       </div>
-      <form class="search-form" id="searchForm">
+      <form class="search-form" id="searchForm" onsubmit="onSearchSubmit(event)">
         <div class="search-form__group">
           <input
             class="search-form__input"
@@ -49,17 +49,23 @@
 
     <main>
       <div class="controls">
-        <p id="resultsInfo" class="resultsInfo"><span>Showing: </span>Marvel</p>
-        <div>
-          <label for="sortSelect">Sort:</label>
-          <select id="sortSelect">
-            <option value="default">Default</option>
-            <option value="a-z">A - Z</option>
-            <option value="z-a">Z - A</option>
-            <option value="newest">Newest</option>
-            <option value="oldest">Oldest</option>
-          </select>
-        </div>
+       
+            <p id="resultsInfo" class="resultsInfo"><span>Showing: </span>Marvel</p>
+          <div>
+              <label for="sortSelect">Sort:</label>
+                <select id="sortSelect" onchange="sortMovies(event)">
+                <option value="default">Default</option>
+                <option value="a-z">A - Z</option>
+                <option value="z-a">Z - A</option>
+                <option value="newest">newest</option>
+                <option value="oldest">oldest</option>
+              </select>
+          </div>
+        
+        <div class="movies">
+          <i class="fa-solid fa-spinner movies__loading--spinner"></i>
+        </div> 
+
       </div>
 
       <div class="movies-grid" id="moviesGrid">

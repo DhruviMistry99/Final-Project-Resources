@@ -1,8 +1,14 @@
-const moviesWrapper= document.querySelector(".movies-grid")
+//const moviesWrapper= document.querySelector(".movies-grid")
 const namewrapper = document.querySelector(".resultsInfo");
 const sortSelect = document.querySelector(".sortSelect")
 let currentMovie = [];
 
+function displayMovies(sortBy) {
+    const moviesWrapper= document.querySelector(".movies-grid")
+    moviesWrapper.classList += ' movies__loading'
+    const movies = getMovies(sortBy);
+    moviesWrapper.classList.remove(' movies__loading') 
+}
 
 async function getMovies(searchTerm) {
     namewrapper.innerHTML= `${searchTerm}`
@@ -29,6 +35,13 @@ function onSearchChange(event) {
     getMovies(searchTerm);
 }
 
+function onSearchSubmit(event) {
+    event.preventDefault();
+    getMovies(document.querySelector("#searchInput").value);
+}
+
+getMovies("SearchTerm");
+
 function sortMovies(event) {
     const sortBy = event.target.value;
     const sortedMovies = [...currentMovie];
@@ -39,10 +52,10 @@ function sortMovies(event) {
     else if (sortBy === 'z-a') {
         sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
     }
-    else if (sortBy === 'Oldest') {
+    else if (sortBy === 'oldest') {
         sortedMovies.sort((a, b) => parseInt(a.Year) - parseInt(b.Year));
     }
-    else if (sortBy === 'Newest') {
+    else if (sortBy === 'newest') {
         sortedMovies.sort((a, b) => parseInt(b.Year) - parseInt(a.Year));
     }
     displayMovies(sortedMovies);
