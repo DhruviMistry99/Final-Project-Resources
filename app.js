@@ -12,7 +12,8 @@ let currentMovie = [];
 //}
 
 async function getMovies(searchTerm) {
-    namewrapper.innerHTML= `${searchTerm}`
+    namewrapper.textContent = `Showing: ${searchTerm}`;
+   // namewrapper.innerHTML= `${searchTerm}`
    // document.querySelector(".movies").classList.add("movies__loading");
    //spinnerContainer.classList.add("movies__loading");
    spinnerContainer.classList += ' movies__loading';
@@ -28,9 +29,9 @@ async function getMovies(searchTerm) {
 function displayMovies(movies) {
     moviesWrapper.innerHTML = movies.map((movie) => {
         return `<div class="movie-card">
-            <img src="${movie.Poster}" alt="${movie.Title}" />
-            <h2>${movie.Title}</h2>
-            <p>${movie.Year}</p>
+            <img class="movie-card__img" src="${movie.Poster}" alt="${movie.Title}" />
+            <h2 class="movie-card__title">${movie.Title}</h2>
+            <p class="movie-card__year">${movie.Year}</p>
         </div>`
     }).slice(0,6).join('');
     document.querySelector(".movies").classList.remove("movies__loading");
@@ -49,7 +50,7 @@ function onSearchSubmit(event) {
     if (searchTerm) getMovies(searchTerm);
 }
 
-getMovies("SearchTerm");
+getMovies("Marvel");
 
 function sortMovies(event) {
     const sortBy = event.target.value;
